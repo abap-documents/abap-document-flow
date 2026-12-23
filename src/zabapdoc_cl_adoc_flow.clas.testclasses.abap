@@ -5,10 +5,23 @@ ENDCLASS.
 CLASS ltcl_test IMPLEMENTATION.
   METHOD scenario.
     DATA moves TYPE zabapdoc_cl_adoc_flow=>ty_moves.
-    APPEND VALUE #( document = 'I1' source = 'D' line_id = '1' quantity = 3 ) TO moves.
-    DATA(b) = zabapdoc_cl_adoc_flow=>balance( source = `D` line_id = `1` capacity = 5 moves = moves ).
+    DATA temp1 TYPE zabapdoc_cl_adoc_flow=>ty_move.
+    CLEAR temp1.
+    temp1-document = 'I1'.
+    temp1-source = 'D'.
+    temp1-line_id = '1'.
+    temp1-quantity = 3.
+    APPEND temp1 TO moves.
+    DATA b TYPE zabapdoc_cl_adoc_flow=>ty_balance.
+    b = zabapdoc_cl_adoc_flow=>balance( source = `D` line_id = `1` capacity = 5 moves = moves ).
     cl_abap_unit_assert=>assert_equals( act = b-remaining exp = 2 ).
-    APPEND VALUE #( document = 'I2' source = 'D' line_id = '1' quantity = 3 ) TO moves.
+    DATA temp2 TYPE zabapdoc_cl_adoc_flow=>ty_move.
+    CLEAR temp2.
+    temp2-document = 'I2'.
+    temp2-source = 'D'.
+    temp2-line_id = '1'.
+    temp2-quantity = 3.
+    APPEND temp2 TO moves.
     b = zabapdoc_cl_adoc_flow=>balance( source = `D` line_id = `1` capacity = 5 moves = moves ).
     cl_abap_unit_assert=>assert_false( b-valid ).
   ENDMETHOD.
