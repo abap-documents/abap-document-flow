@@ -1,5 +1,7 @@
 # abap-document-flow
 
+> **Moved.** `zabapdoc_cl_adoc_flow` is part of [abap-business-documents](https://github.com/abap-documents/abap-business-documents) from its 0.7, with the same name and interface. New installations use that repository. This repository stays for its existing tags. If this package is installed, remove it before pulling abap-business-documents 0.7, so that the class belongs to one package only. The JavaScript engine `flow.mjs` is maintained in app-document-studio under `web/flow/`.
+
 Business document relationships, line allocations, partial deliveries, collective invoicing and settlement in ABAP.
 
 Check remaining quantity for each source and line before posting. The caller owns locking, persistence and authorization.
